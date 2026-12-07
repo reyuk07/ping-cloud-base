@@ -147,21 +147,6 @@ feature_flags() {
   done
 }
 
-########################################################################################################################
-# Comments the remove external ingress patch for ping apps from k8s-configs kustomization.yaml files.
-# Hence the apps which are part of list in EXTERNAL_INGRESS_ENABLED will have external ingress enabled.
-########################################################################################################################
-enable_external_ingress() {
-  cd "${TMP_DIR}"
-  for apps in ${EXTERNAL_INGRESS_ENABLED}; do
-    search_term="${apps}[/].*remove-external-ingress"
-    for kust_file in $(grep --exclude-dir=.git -rwl -e "${search_term}" | grep "kustomization.yaml"); do
-      log "Commenting external ingress for ${apps} in ${kust_file}"
-      comment_lines_in_file "${kust_file}" "${search_term}"
-    done
-  done
-}
-
 
 ########################################################################################################################
 # Get the P1AS version from the version.txt located in the cluster-state-repo
@@ -305,7 +290,6 @@ monorepo_main() {
       done
 
       feature_flags "${TMP_DIR}/${K8S_GIT_BRANCH}"
-      enable_external_ingress
     )
     test $? -ne 0 && exit 1
   fi

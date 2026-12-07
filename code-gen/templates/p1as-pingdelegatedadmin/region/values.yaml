@@ -1,5 +1,6 @@
 pingdelegatedadmin:
   deployment:
+    lastUpdateReason: "NA"
     resources:
       limits:
         memory: "1Gi"
